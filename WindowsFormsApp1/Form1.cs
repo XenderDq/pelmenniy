@@ -101,161 +101,17 @@ namespace WindowsFormsApp1
 
         #endregion
 
-        #region Части II и III — подготовка теста и фарша
-
-        private bool CalculateDoughLine()
-        {
-            decimal dumplingLineProductivity;
-
-            if (!TryGetDumplingLineProductivity(
-                    out dumplingLineProductivity))
-            {
-                return false;
-            }
-
-            decimal doughShare = numDoughShare.Value;
-            decimal mixerProductivity = numMixerProductivity.Value;
-
-            if (doughShare <= 0 || doughShare >= 100)
-            {
-                ShowInputError(
-                    "Массовая доля теста должна быть больше 0 и меньше 100 процентов.",
-                    numDoughShare);
-                return false;
-            }
-
-            if (mixerProductivity <= 0)
-            {
-                ShowInputError(
-                    "Введите производительность тестомесильной машины больше нуля.",
-                    numMixerProductivity);
-                return false;
-            }
-
-            // Pтлт = aт * Pтлп / 100.
-            decimal doughLineProductivity =
-                doughShare * dumplingLineProductivity / 100m;
-
-            int mixerCount = CalculateMachineCount(
-                doughLineProductivity,
-                mixerProductivity);
-
-            lblDoughLineResult.Text =
-                doughLineProductivity.ToString("0.###") + " т/ч";
-
-            lblMixersCountResult.Text = mixerCount + " шт.";
-            return true;
-        }
-
-        private bool CalculateFillingLine()
-        {
-            decimal dumplingLineProductivity;
-
-            if (!TryGetDumplingLineProductivity(
-                    out dumplingLineProductivity))
-            {
-                return false;
-            }
-
-            decimal doughShare = numDoughShare.Value;
-            decimal cutterProductivity = numCutterProductivity.Value;
-
-            if (doughShare <= 0 || doughShare >= 100)
-            {
-                ShowInputError(
-                    "Массовая доля теста должна быть больше 0 и меньше 100 процентов.",
-                    numDoughShare);
-                return false;
-            }
-
-            if (cutterProductivity <= 0)
-            {
-                ShowInputError(
-                    "Введите производительность куттера больше нуля.",
-                    numCutterProductivity);
-                return false;
-            }
-
-            // aф = 100 - aт.
-            decimal fillingShare = 100m - doughShare;
-
-            // Pтлф = aф * Pтлп / 100.
-            decimal fillingLineProductivity =
-                fillingShare * dumplingLineProductivity / 100m;
-
-            int cutterCount = CalculateMachineCount(
-                fillingLineProductivity,
-                cutterProductivity);
-
-            lblFillingShareResult.Text =
-                fillingShare.ToString("0.##") + " %";
-
-            lblFillingLineResult.Text =
-                fillingLineProductivity.ToString("0.###") + " т/ч";
-
-            lblCuttersCountResult.Text = cutterCount + " шт.";
-            return true;
-        }
-
-        private void btnCalculateDough_Click(
-            object sender,
-            EventArgs e)
-        {
-            CalculateDoughLine();
-        }
-
-        private void btnCalculateFilling_Click(
-            object sender,
-            EventArgs e)
-        {
-            CalculateFillingLine();
-        }
-
-        private void btnCalculateAll_Click(
-            object sender,
-            EventArgs e)
-        {
-            if (!CalculateDumplingLine())
-            {
-                return;
-            }
-
-            if (!CalculateDoughLine())
-            {
-                return;
-            }
-
-            CalculateFillingLine();
-        }
-
-        private void btnClear_Click(object sender, EventArgs e)
-        {
-            numDailyOutput.Value = 0;
-            numShiftHours.Value = 0;
-            numDumplingMachineProductivity.Value = 0;
-            numDoughShare.Value = 0;
-            numMixerProductivity.Value = 0;
-            numCutterProductivity.Value = 0;
-
-            lblDumplingLineResult.Text = "—";
-            lblDumplingMachinesResult.Text = "—";
-            lblDoughLineResult.Text = "—";
-            lblMixersCountResult.Text = "—";
-            lblFillingShareResult.Text = "—";
-            lblFillingLineResult.Text = "—";
-            lblCuttersCountResult.Text = "—";
-
-            numDailyOutput.Focus();
-        }
-
-        #endregion
-
         private void btnCalculateDough_Click_1(object sender, EventArgs e)
         {
 
         }
 
         private void btnCalculateAll_Click_1(object sender, EventArgs e)
+        {
+
+        }
+
+        private void Form1_Load(object sender, EventArgs e)
         {
 
         }
